@@ -1,0 +1,272 @@
+[
+    {
+        "question_id": "visual_01",
+        "category": "visual",
+        "question": "According to NVIDIA's FY2024 10-K stock performance graph, approximately what was the ending value of a $100 investment in NVIDIA over the 5-year period, based on the graph?",
+        "ground_truth": "Approximately $1,536.28 (a $100 investment in NVIDIA at the start of the 5-year period ending January 28, 2024 grew to approximately $1,536).",
+        "source_doc": "nvidia_fy24.pdf",
+        "source_page": 33,
+        "notes": "Stock performance graph, Part II Item 5. Line chart showing $100 growth over 5 years. Read the NVIDIA line's ending value."
+    },
+    {
+        "question_id": "visual_02",
+        "category": "visual",
+        "question": "In the FY2024 10-K's five-year stock performance graph, how did NVIDIA's cumulative total return compare to the S&P 500 Index?",
+        "ground_truth": "NVIDIA significantly outperformed the S&P 500 over the five-year comparison period, with NVIDIA's cumulative return far exceeding both the S&P 500 Index and the Nasdaq 100 Index.",
+        "source_doc": "nvidia_fy24.pdf",
+        "source_page_guess": 33,
+        "notes": "SEC-required stock performance graph, always in Part II Item 5. Line chart comparing NVIDIA to indices over 5 years."
+    },
+    {
+        "question_id": "visual_03",
+        "category": "visual",
+        "question": "In the FY2025 10-K stock performance graph, approximately how many times did $100 invested in NVIDIA at the start of the period grow compared to $100 invested in the S&P 500?",
+        "ground_truth": "Approximately 11.4x — a $100 investment in NVIDIA grew to approximately $2,287, while the same in the S&P 500 grew to approximately $200.",
+        "source_doc": "nvidia_fy25.pdf",
+        "source_page_guess": 35,
+        "notes": "Stock performance graph in Part II. Read specific ending dollar values from the chart labels."
+    },
+    {
+        "question_id": "visual_04",
+        "category": "visual",
+        "question": "In the FY2026 10-K, based on the stock performance comparison graph, what was the ending value of a $100 investment in NVIDIA?",
+        "ground_truth": "Approximately $1,448 (a $100 investment in NVIDIA at the start of the 5-year period ending January 25, 2026 grew to approximately $1,448).",
+        "source_doc": "nvidia_fy26.pdf",
+        "source_page_guess": 35,
+        "notes": "Stock performance graph. Verify actual number from the chart in your PDF."
+    },
+    {
+        "question_id": "visual_05",
+        "category": "visual",
+        "question": "In the FY2024 10-K stock performance graph, how did NVIDIA's growth trajectory compare visually against the Nasdaq 100 Index over the 5-year comparison period?",
+        "ground_truth": "NVIDIA outperformed the Nasdaq 100 dramatically. NVIDIA reached approximately $1,536 while the Nasdaq 100 reached approximately $268 — roughly 5-6x higher.",
+        "source_doc": "nvidia_fy24.pdf",
+        "source_page_guess": 33,
+        "notes": "Same stock performance graph as chart_02/chart_01. Different question about visual comparison to a different comparator line."
+    },
+    {
+        "question_id": "visual_06",
+        "category": "visual",
+        "question": "In the FY2025 10-K stock performance graph, at approximately which fiscal year did NVIDIA's line begin to visibly diverge sharply upward from the S&P 500 comparison line?",
+        "ground_truth": "NVIDIA's line diverged sharply upward starting around fiscal year 2024, reflecting the AI-driven revenue inflection.",
+        "source_doc": "nvidia_fy25.pdf",
+        "source_page_guess": 35,
+        "notes": "Same performance graph in FY25 10-K. Tests reading trend inflection from a line chart."
+    },
+    {
+        "question_id": "visual_07",
+        "category": "visual",
+        "question": "According to the FY2026 10-K's segment revenue breakdown chart, approximately what percentage of total revenue came from the Data Center segment in fiscal 2026?",
+        "ground_truth": "Data Center revenue was approximately 89.7% of total revenue in fiscal 2026 ($193.7B of $215.9B).",
+        "source_doc": "nvidia_fy26.pdf",
+        "source_page_guess": 40,
+        "notes": "Segment revenue disaggregation. May be shown as pie chart or bar chart in the MD&A section."
+    },
+    {
+        "question_id": "visual_08",
+        "category": "visual",
+        "question": "In NVIDIA's FY2025 10-K, based on the segment revenue chart, how did Data Center revenue growth compare to Gaming revenue growth from FY2024 to FY2025?",
+        "ground_truth": "Data Center grew dramatically (from ~$47.5B to ~$115B, over 140% growth) while Gaming grew modestly (from ~$10.4B to ~$11.4B, single digits).",
+        "source_doc": "nvidia_fy25.pdf",
+        "source_page_guess": 39,
+        "notes": "Segment revenue comparison chart across years."
+    },
+    {
+        "question_id": "visual_09",
+        "category": "visual",
+        "question": "In NVIDIA's FY2026 10-K, based on the revenue trend chart, in which fiscal year did total revenue first exceed $100 billion?",
+        "ground_truth": "Fiscal 2025 was the first year total revenue exceeded $100 billion ($130.5B).",
+        "source_doc": "nvidia_fy26.pdf",
+        "source_page_guess": 34,
+        "notes": "Multi-year revenue trend chart in MD&A section."
+    },
+    {
+        "question_id": "visual_10",
+        "category": "visual",
+        "question": "On the cover page of NVIDIA's FY2024 10-K, which checkbox is marked to indicate the filer type (large accelerated filer, accelerated filer, non-accelerated filer, smaller reporting company, or emerging growth company)?",
+        "ground_truth": "The 'Large accelerated filer' checkbox is marked (with ☒), while the other filer type boxes are unchecked (☐).",
+        "source_doc": "nvidia_fy24.pdf",
+        "source_page_guess": 1,
+        "notes": "Cover page checkbox indicators. Pure visual — text extraction sometimes gets these as ☒/☐ symbols correctly but often garbles them. Good chart-vs-text test."
+    },
+    {
+        "question_id": "table_01",
+        "category": "table",
+        "question": "What was NVIDIA's total revenue for fiscal year 2024?",
+        "ground_truth": "$60,922 million (or $60.9 billion) for fiscal 2024.",
+        "source_doc": "nvidia_fy24.pdf",
+        "source_page_guess": 36,
+        "notes": "Consolidated Statements of Income."
+    },
+    {
+        "question_id": "table_02",
+        "category": "table",
+        "question": "What was NVIDIA's total revenue for fiscal year 2025?",
+        "ground_truth": "$130,497 million (approximately $130.5 billion) for fiscal 2025.",
+        "source_doc": "nvidia_fy25.pdf",
+        "source_page_guess": 38,
+        "notes": "Consolidated Statements of Income."
+    },
+    {
+        "question_id": "table_03",
+        "category": "table",
+        "question": "What was NVIDIA's total revenue for fiscal year 2026?",
+        "ground_truth": "$215,938 million (approximately $215.9 billion) for fiscal 2026.",
+        "source_doc": "nvidia_fy26.pdf",
+        "source_page_guess": 37,
+        "notes": "Consolidated Statements of Income."
+    },
+    {
+        "question_id": "table_04",
+        "category": "table",
+        "question": "What was NVIDIA's Data Center segment revenue in fiscal year 2025?",
+        "ground_truth": "Approximately $115.2 billion in fiscal 2025 Data Center revenue.",
+        "source_doc": "nvidia_fy25.pdf",
+        "source_page_guess": 80,
+        "notes": "Revenue disaggregation table in Notes to Financial Statements."
+    },
+    {
+        "question_id": "table_05",
+        "category": "table",
+        "question": "According to the FY2024 10-K, what was NVIDIA's gross margin percentage in fiscal 2024?",
+        "ground_truth": "Gross margin was 72.7% in fiscal 2024.",
+        "source_doc": "nvidia_fy24.pdf",
+        "source_page_guess": 36,
+        "notes": "Fiscal Year Summary table on page 36 (or MD&A financial summary)."
+    },
+    {
+        "question_id": "table_06",
+        "category": "table",
+        "question": "What was NVIDIA's R&D expense in fiscal year 2025?",
+        "ground_truth": "R&D expense was approximately $12.9 billion in fiscal 2025 (up from $10.1 billion in FY2024).",
+        "source_doc": "nvidia_fy25.pdf",
+        "source_page_guess": 52,
+        "notes": "Income Statement, R&D line."
+    },
+    {
+        "question_id": "table_07",
+        "category": "table",
+        "question": "In fiscal 2024, according to the customer concentration disclosure, what percentage of total revenue did NVIDIA's largest direct customer (Customer A) represent?",
+        "ground_truth": "Customer A represented approximately 13% of total revenue in fiscal 2024.",
+        "source_doc": "nvidia_fy24.pdf",
+        "source_page_guess": 40,
+        "notes": "Customer concentration disclosure in Notes to Financial Statements."
+    },
+    {
+        "question_id": "table_08",
+        "category": "table",
+        "question": "In fiscal 2025, according to the customer concentration table, how many direct customers each represented 10% or more of NVIDIA's total revenue?",
+        "ground_truth": "Three direct customers each represented 10% or more of total revenue in fiscal 2025 (approximately 12%, 11%, and 11%).",
+        "source_doc": "nvidia_fy25.pdf",
+        "source_page_guess": 41,
+        "notes": "Customer concentration section — typically in Risk Factors or Notes to Financial Statements."
+    },
+    {
+        "question_id": "table_09",
+        "category": "table",
+        "question": "According to the FY2026 10-K's revenue disaggregation table, what was NVIDIA's revenue from the Graphics reporting segment in fiscal 2026?",
+        "ground_truth": "Approximately $22,459 million (or $22.5 billion) in Graphics segment revenue in fiscal 2026.",
+        "source_doc": "nvidia_fy26.pdf",
+        "source_page_guess": 79,
+        "notes": "Revenue disaggregation table in Notes to Financial Statements."
+    },
+    {
+        "question_id": "table_10",
+        "category": "table",
+        "question": "According to the FY2025 10-K, what percentage of NVIDIA's total revenue in fiscal 2025 came from customers outside the United States?",
+        "ground_truth": "Approximately 53% of total revenue came from customers outside the United States in fiscal 2025 (56% in fiscal 2024).",
+        "source_doc": "nvidia_fy25.pdf",
+        "source_page_guess": 79,
+        "notes": "Geographic revenue disclosure in Notes to Financial Statements."
+    },
+    {
+        "question_id": "text_01",
+        "category": "text",
+        "question": "Who is NVIDIA's President and Chief Executive Officer?",
+        "ground_truth": "Jensen Huang (Jen-Hsun Huang) has served as President, CEO, and a member of the Board of Directors since NVIDIA's inception. He co-founded NVIDIA in 1993.",
+        "source_doc": "nvidia_fy26.pdf",
+        "source_page_guess": 11,
+        "notes": "Executive Officers section. Common in every 10-K."
+    },
+    {
+        "question_id": "text_02",
+        "category": "text",
+        "question": "In what state is NVIDIA Corporation incorporated?",
+        "ground_truth": "NVIDIA is incorporated in Delaware.",
+        "source_doc": "nvidia_fy24.pdf",
+        "source_page_guess": 5,
+        "notes": "Cover page. Simple retrieval test."
+    },
+    {
+        "question_id": "text_03",
+        "category": "text",
+        "question": "When does NVIDIA's fiscal year end?",
+        "ground_truth": "NVIDIA's fiscal year ends on the last Sunday in January. For example, FY2024 ended January 28, 2024; FY2025 ended January 26, 2025; FY2026 ended January 25, 2026.",
+        "source_doc": "nvidia_fy25.pdf",
+        "source_page_guess": 55,
+        "notes": "In Notes to Financial Statements, accounting policies section."
+    },
+    {
+        "question_id": "text_04",
+        "category": "text",
+        "question": "According to NVIDIA's FY2024 10-K, what was the fiscal 2023 warranty defect, and which product line did it affect?",
+        "ground_truth": "A defect was identified in a third-party component embedded in certain Data Center products, resulting in a net warranty liability recorded in fiscal 2023.",
+        "source_doc": "nvidia_fy24.pdf",
+        "source_page_guess": 19,
+        "notes": "Risk Factors — Product defects section. Specific incident mentioned."
+    },
+    {
+        "question_id": "text_05",
+        "category": "text",
+        "question": "Who is NVIDIA's Chief Financial Officer, and when did she join the company?",
+        "ground_truth": "Colette M. Kress is NVIDIA's Chief Financial Officer. She joined NVIDIA in 2013 as Executive Vice President and CFO, previously serving as SVP and CFO at Cisco Systems.",
+        "source_doc": "nvidia_fy26.pdf",
+        "source_page_guess": 12,
+        "notes": "Executive Officers section."
+    },
+    {
+        "question_id": "text_06",
+        "category": "text",
+        "question": "According to NVIDIA's 10-K filings, which foundry does NVIDIA primarily rely on for the manufacturing of its most advanced chips?",
+        "ground_truth": "NVIDIA primarily relies on Taiwan Semiconductor Manufacturing Company (TSMC) for the manufacturing of its most advanced chips.",
+        "source_doc": "nvidia_fy25.pdf",
+        "source_page_guess": 9,
+        "notes": "Manufacturing/supply chain discussion in Business Overview or Risk Factors."
+    },
+    {
+        "question_id": "text_07",
+        "category": "text",
+        "question": "According to NVIDIA's FY2025 10-K, what is the CUDA platform?",
+        "ground_truth": "CUDA is NVIDIA's parallel computing platform and programming model that enables developers to use NVIDIA GPUs for general-purpose computing and accelerated applications, including AI and HPC workloads.",
+        "source_doc": "nvidia_fy25.pdf",
+        "source_page_guess": 7,
+        "notes": "Business overview section describing NVIDIA's platform."
+    },
+    {
+        "question_id": "text_08",
+        "category": "text",
+        "question": "According to NVIDIA's FY2024 10-K, what specific U.S. government export controls affected NVIDIA's ability to sell to customers in China?",
+        "ground_truth": "In October 2023, the U.S. government issued export controls that restricted NVIDIA's ability to export certain advanced chips (including A100, A800, H100, H800, and L40S) to China and other countries.",
+        "source_doc": "nvidia_fy24.pdf",
+        "source_page_guess": 10,
+        "notes": "Risk Factors and Business Overview — export controls section."
+    },
+    {
+        "question_id": "text_09",
+        "category": "text",
+        "question": "In the FY2026 10-K, what does NVIDIA describe as the Blackwell architecture?",
+        "ground_truth": "Blackwell is NVIDIA's GPU architecture (successor to Hopper) designed for accelerated computing, generative AI training and inference, and other AI/HPC workloads.",
+        "source_doc": "nvidia_fy26.pdf",
+        "source_page_guess": 4,
+        "notes": "Product/architecture description in Business Overview."
+    },
+    {
+        "question_id": "text_10",
+        "category": "text",
+        "question": "According to NVIDIA's FY2025 10-K, what does NVIDIA identify as one of its largest risks related to concentration of manufacturing?",
+        "ground_truth": "NVIDIA relies heavily on a limited number of suppliers, particularly TSMC in Taiwan, for manufacturing. Geopolitical tensions involving Taiwan, natural disasters, or supply disruptions could materially harm NVIDIA's ability to obtain products.",
+        "source_doc": "nvidia_fy25.pdf",
+        "source_page_guess": 21,
+        "notes": "Risk Factors — supply chain / concentration section."
+    }
+]

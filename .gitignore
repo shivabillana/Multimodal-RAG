@@ -1,19 +1,8 @@
-# Environment variables
 .env
-
-# Python cache
+.env.*
 __pycache__/
-*.py[cod]
-
-# Qdrant database
-qdrant_data/
-
-# Optional: ignore uploaded PDFs/datasets
+*.pyc
+.venv/
+venv/
 data/
-
-# VS Code settings
-.vscode/
-
-# OS files
-.DS_Store
-Thumbs.db
+Results/
