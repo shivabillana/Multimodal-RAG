@@ -1,4 +1,3 @@
-```markdown
 # NVIDIA 10-K Multimodal RAG
 
 [![tests](https://github.com/shivabillana/Multimodal-RAG/actions/workflows/tests.yml/badge.svg)](https://github.com/shivabillana/Multimodal-RAG/actions/workflows/tests.yml)
