@@ -246,4 +246,3 @@ pytest -v
 ## License
 
 MIT
-```
