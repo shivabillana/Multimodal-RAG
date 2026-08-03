@@ -48,3 +48,7 @@ class GenerationResult(BaseModel):
         description="True if we refused to answer (e.g. no results above threshold)"
     )
     refusal_reason: Optional[str] = None
+    prompt_tokens: int = Field(default=0, ge=0)
+    completion_tokens: int = Field(default=0, ge=0)
+    cost_usd: float = Field(default=0.0, ge=0.0)
+

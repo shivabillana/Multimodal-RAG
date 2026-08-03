@@ -157,19 +157,23 @@ def answer_question(
     )
 
     # --- Call LLM ---
-    answer = llm_client.generate_with_images(prompt, image_bytes_list,temperature=0.0)
+    llm_resp = llm_client.generate_with_images(prompt, image_bytes_list,temperature=0.0)
+    answer = llm_resp.text
 
     # --- Extract citations from the answer ---
     citations = _extract_citations(answer, retrieved)
 
     return GenerationResult(
-        question=question,
-        answer=answer,
-        citations=citations,
-        retrieved=retrieved,
-        model=LLM_MODEL,
-        latency_ms=int((time.time() - t0) * 1000),
-    )
+    question=question,
+    answer=answer,
+    citations=citations,
+    retrieved=retrieved,
+    model=LLM_MODEL,
+    latency_ms=int((time.time() - t0) * 1000),
+    prompt_tokens=llm_resp.prompt_tokens,
+    completion_tokens=llm_resp.completion_tokens,
+    cost_usd=llm_resp.cost_usd,
+)
 
 def answer_question_text_only(
     question: str,
@@ -230,7 +234,8 @@ def answer_question_text_only(
     )
 
     # --- Call LLM (text-only) ---
-    answer = llm_client.generate_text_only(prompt, temperature=0.0)
+    llm_resp = llm_client.generate_text_only(prompt, temperature=0.0)
+    answer = llm_resp.text
 
     # --- Extract citations (same regex logic) ---
     citations = _extract_citations(answer, retrieved)
@@ -242,4 +247,7 @@ def answer_question_text_only(
         retrieved=retrieved,
         model=LLM_MODEL,
         latency_ms=int((time.time() - t0) * 1000),
+        prompt_tokens=llm_resp.prompt_tokens,
+        completion_tokens=llm_resp.completion_tokens,
+        cost_usd=llm_resp.cost_usd,
     )

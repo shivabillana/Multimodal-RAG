@@ -85,3 +85,35 @@ if not LLM_API_KEY:
         f"API key for provider '{LLM_PROVIDER}' is missing. "
         f"Set the appropriate *_API_KEY in .env."
     )
+
+# LLM Pricing (per 1M tokens) — used for cost tracking.
+# Update these if you switch models or providers.
+# GPT-4o mini pricing as of late 2024.
+LLM_PRICING = {
+    "gpt-4o-mini": {
+        "input_per_1m": 0.15,
+        "output_per_1m": 0.60,
+    },
+    "gpt-4o": {
+        "input_per_1m": 2.50,
+        "output_per_1m": 10.00,
+    },
+    "gemini-3.5-flash": {
+        "input_per_1m": 0.30,   # approximate
+        "output_per_1m": 2.50,
+    },
+}
+
+def cost_for(prompt_tokens: int, completion_tokens: int, model: str = None) -> float:
+    """Compute USD cost for a single LLM call.
+    
+    Returns 0.0 if the model isn't in the pricing table — safer than crashing.
+    """
+    model = model or LLM_MODEL
+    if model not in LLM_PRICING:
+        return 0.0
+    p = LLM_PRICING[model]
+    return (
+        prompt_tokens * p["input_per_1m"] / 1_000_000
+        + completion_tokens * p["output_per_1m"] / 1_000_000
+    )

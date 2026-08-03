@@ -34,6 +34,7 @@ class JudgeResult(BaseModel):
     """
     score: int = Field(..., ge=0, le=2, description="0, 1, or 2")
     reasoning: str = Field(..., min_length=1)
+    cost_usd: float = Field(default=0.0, ge=0.0)
 
 
 class EvalRow(BaseModel):
@@ -80,3 +81,10 @@ class EvalRow(BaseModel):
     latency_ms_mm: int
     latency_ms_text: int
     model: str
+
+    # Cost tracking (sum of answer + judge costs for each pipeline)
+    cost_mm_usd: float = Field(default=0.0, ge=0.0)
+    cost_text_usd: float = Field(default=0.0, ge=0.0)
+    cost_judge_mm_usd: float = Field(default=0.0, ge=0.0)
+    cost_judge_text_usd: float = Field(default=0.0, ge=0.0)
+

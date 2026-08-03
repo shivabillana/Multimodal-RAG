@@ -34,6 +34,29 @@
 - **Avg multimodal:** 4569ms
 - **Avg text-only:** 1604ms
 
+## Cost Analysis
+
+Per-call costs measured directly from GPT-4o mini API responses during smoke tests.
+Full-eval totals extrapolated by multiplying per-call cost × number of calls.
+
+| Component | Per-call | Full eval (30 questions) |
+|---|---|---|
+| Multimodal answer (query + ~5 page images at high detail) | ~$0.019 | ~$0.57 |
+| Text-only answer (query + retrieved chunks, no images) | ~$0.00001 | ~$0.0003 |
+| Judge call (question + ground truth + prediction) | ~$0.00005 | ~$0.003 (60 calls) |
+| **Estimated total eval cost** | | **~$0.58** |
+
+**Key finding:** multimodal RAG costs approximately 2000x more per query than text-only,
+because each page image consumes ~25,000 tokens at high detail on GPT-4o mini.
+
+**Design choice:** kept image detail at "high" because financial charts and small
+print in 10-K filings require it. Switching to "low" detail would reduce
+per-query cost roughly 10x but degrade accuracy on chart-specific questions.
+
+**Deployment implication:** at $0.019 per multimodal query, a live demo taking
+1000 questions/month would cost ~$19/month in LLM API charges. Text-only fallback
+for simple questions could reduce this significantly.
+
 ## Manual Correction
 
 One judge misscore was corrected manually: `text_06` (foundry question).

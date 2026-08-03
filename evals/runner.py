@@ -99,6 +99,10 @@ def evaluate_one(q: GoldenQuestion) -> EvalRow:
         latency_ms_mm=mm.latency_ms,
         latency_ms_text=text.latency_ms,
         model=LLM_MODEL,
+        cost_mm_usd=mm.cost_usd,
+        cost_text_usd=text.cost_usd,
+        cost_judge_mm_usd=j_mm.cost_usd,
+        cost_judge_text_usd=j_text.cost_usd,
     )
 
 
@@ -107,15 +111,16 @@ def save_csv(rows: List[EvalRow]) -> None:
     # Column order matters for readability — put IDs and scores first,
     # long text fields (answers, reasoning) at the end.
     columns = [
-        "question_id", "category", "source_doc", "source_page",
-        "score_mm", "score_text",
-        "refused_mm", "refused_text",
-        "retrieval_hit", "top_retrieved_doc", "top_retrieved_page",
-        "latency_ms_mm", "latency_ms_text", "model",
-        "question", "ground_truth",
-        "answer_mm", "reasoning_mm",
-        "answer_text", "reasoning_text",
-    ]
+    "question_id", "category", "source_doc", "source_page",
+    "score_mm", "score_text",
+    "refused_mm", "refused_text",
+    "retrieval_hit", "top_retrieved_doc", "top_retrieved_page",
+    "latency_ms_mm", "latency_ms_text", "model",
+    "cost_mm_usd", "cost_text_usd", "cost_judge_mm_usd", "cost_judge_text_usd",
+    "question", "ground_truth",
+    "answer_mm", "reasoning_mm",
+    "answer_text", "reasoning_text",
+]
 
     with RESULTS_CSV.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=columns)
@@ -188,6 +193,21 @@ def compute_summary(rows: List[EvalRow]) -> str:
     lines.append("## Latency\n")
     lines.append(f"- **Avg multimodal:** {avg_mm_latency:.0f}ms")
     lines.append(f"- **Avg text-only:** {avg_text_latency:.0f}ms")
+
+    # Cost analysis
+    total_mm_cost = sum(r.cost_mm_usd for r in rows)
+    total_tx_cost = sum(r.cost_text_usd for r in rows)
+    total_judge_cost = sum(r.cost_judge_mm_usd + r.cost_judge_text_usd for r in rows)
+    total_all = total_mm_cost + total_tx_cost + total_judge_cost
+
+    lines.append("\n## Cost Analysis\n")
+    lines.append(f"- **Total eval cost:** ${total_all:.4f}")
+    lines.append(f"- **Multimodal answers:** ${total_mm_cost:.4f} (avg ${total_mm_cost/len(rows):.4f}/query)")
+    lines.append(f"- **Text-only answers:** ${total_tx_cost:.4f} (avg ${total_tx_cost/len(rows):.4f}/query)")
+    lines.append(f"- **Judge calls (both pipelines):** ${total_judge_cost:.4f}")
+    if total_tx_cost > 0:
+        ratio = total_mm_cost / total_tx_cost
+        lines.append(f"- **Multimodal is {ratio:.1f}x more expensive** than text-only (due to image tokens)\n")
 
     return "\n".join(lines)
 

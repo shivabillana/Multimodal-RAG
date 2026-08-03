@@ -125,11 +125,12 @@ def judge(
     last_error = None
     for attempt in range(max_retries + 1):
         try:
-            raw = llm_client.generate_text_only(prompt, temperature=0.0)
-            parsed = _extract_json(raw)
+            llm_resp = llm_client.generate_text_only(prompt, temperature=0.0)
+            parsed = _extract_json(llm_resp.text)
             return JudgeResult(
                 score=int(parsed["score"]),
                 reasoning=str(parsed["reasoning"]),
+                cost_usd=llm_resp.cost_usd,
             )
         except (ValueError, KeyError, json.JSONDecodeError) as e:
             last_error = str(e)

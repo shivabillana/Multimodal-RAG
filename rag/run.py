@@ -42,6 +42,9 @@ def main():
         print()
 
     print(f"Model: {result.model}  |  Latency: {result.latency_ms}ms")
+    print(f"Model: {result.model}  |  Latency: {result.latency_ms}ms  |  "
+          f"Cost: ${result.cost_usd:.4f}  |  "
+          f"Tokens: {result.prompt_tokens}+{result.completion_tokens}")
 
 
 if __name__ == "__main__":
